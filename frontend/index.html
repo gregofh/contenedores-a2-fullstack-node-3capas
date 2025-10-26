@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de 3 Capas</title>
+    <style>
+        body { font-family: sans-serif; display: grid; place-items: center; min-height: 80vh; background: #f4f4f4; }
+        #app { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        button { padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <h1>Bienvenido a la App de 3 Capas</h1>
+        <button id="apiButton">Llamar al Backend</button>
+        <p>Respuesta de la API:</p>
+        <pre id="apiResponse">---</pre>
+    </div>
+
+    <script>
+        document.getElementById('apiButton').addEventListener('click', async () => {
+            const responseElement = document.getElementById('apiResponse');
+            responseElement.textContent = 'Cargando...';
+            try {
+                // Hacemos la llamada a /api/visits
+                // Nginx redirigirá esto al backend
+                const response = await fetch('/api/visits');
+                const data = await response.json();
+                
+                responseElement.textContent = `Mensaje: ${data.message}\nVisitas: ${data.visits}`;
+
+            } catch (error) {
+                responseElement.textContent = 'Error al conectar con la API.';
+                console.error(error);
+            }
+        });
+    </script>
+</body>
+</html>
